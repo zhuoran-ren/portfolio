@@ -148,8 +148,8 @@ dialog img{max-height:94vh;width:auto}
     <div><h3>在 MuJoCo 中实现</h3><p>MuJoCo 原生肌腱只有线性刚度和阻尼。我通过回调，在每个仿真步按肌腱当前的长度和速度计算辨识得到的非线性弹性力与 Prony 黏滞力；锁定时把肌腱按不可伸长处理。这样辨识模型就成为整机仿真的一部分，可以直接用于后续的控制与形态研究。</p></div>
   </div>
   <div class="step">
-    <div><h3>MuJoCo 仿真与实测对比</h3><p>在 MuJoCo 中复现两种实验设置，与动作捕捉数据对比：全部肌腱不锁定，以及上下三角面肌腱锁定。不锁定时结构对称，弹性模型精度影响不大；锁定后需要非线性弹性与锁定机构一起建模，误差才明显下降。</p></div>
-    <div class="figs"><figure><table class="err"><thead><tr><th>模型</th><th>无锁定</th><th>有锁定</th></tr></thead><tbody><tr><td>线性弹性</td><td>4.58</td><td>10.56</td></tr><tr><td>拟合的非线性弹性</td><td>4.38</td><td>10.67</td></tr><tr><td>线性 + 锁定</td><td>—</td><td>12.92</td></tr><tr><td>非线性 + 锁定</td><td>—</td><td>6.98</td></tr><tr><td>非线性 + 锁定 + Prony</td><td>—</td><td>6.77</td></tr></tbody></table><figcaption>仿真与实测的稳态 RMSE（cm）</figcaption></figure><figure><button data-src="img/ten_sim.jpg" aria-label="放大图片"><img src="img/ten_sim.jpg" alt="MuJoCo 仿真与实拍对比" loading="lazy"></button><figcaption>上：实拍；下：MuJoCo 仿真</figcaption></figure></div>
+    <div><h3>MuJoCo 仿真与实测对比</h3><p>在 MuJoCo 中复现两种实验：全部肌腱不锁定，以及上下三角面的六根肌腱锁定，六根活塞全部伸出。仿真中机器人的变形过程与实拍基本一致，说明辨识得到的肌腱模型确实把真实系统搬进了仿真。</p></div>
+    <div class="figs"><figure class="w"><button data-src="img/ten_sim_a.jpg" aria-label="放大图片"><img src="img/ten_sim_a.jpg" alt="不锁定时实拍与 MuJoCo 仿真的过程对比" loading="lazy"></button><figcaption>设置一：肌腱不锁定，活塞伸出（上：实拍，下：MuJoCo，0–5 s）</figcaption></figure><figure class="w"><button data-src="img/ten_sim_b.jpg" aria-label="放大图片"><img src="img/ten_sim_b.jpg" alt="锁定时实拍与 MuJoCo 仿真的过程对比" loading="lazy"></button><figcaption>设置二：上下三角面肌腱锁定，活塞伸出（上：实拍，下：MuJoCo，0–5 s）</figcaption></figure></div>
   </div>
 </div></section>
 
