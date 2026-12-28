@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>任卓然 项目作品集</title>
+<meta name="claude:search" content="机器人方向的个人项目作品集，展示 GPU 并行仿真、强化学习、Sim2Real、系统辨识与 MPC 控制等项目。每个项目配有演示视频或结果图、关键数字和个人负责内容。白底黑字配红色强调的瑞士风排版，类似个人主页或 portfolio。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Archivo:wght@400;600&family=Noto+Sans+SC:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#eee);--mute:light-dark(#5c5c5c,#a3a3a3);--line:light-dark(#111,#eee);--soft:light-dark(#f2f2f2,#1b1b1b);--red:#e4002b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Archivo,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+nav .wrap{display:flex;gap:18px;overflow-x:auto;white-space:nowrap;font-weight:600;font-size:15px}
+nav a{text-decoration:none;padding:8px 0}
+nav a:first-child{font-family:Archivo,"Noto Sans SC",sans-serif;font-weight:800;margin-inline-end:auto}
+.hero{border-top:8px solid var(--ink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,44px);align-items:center}
+h1{font:800 clamp(38px,6vw,64px)/1.05 Archivo,"Noto Sans SC",sans-serif;font-stretch:112%;margin:0 0 12px}
+.role{font-size:clamp(18px,2vw,22px);font-weight:600;margin:0 0 16px}
+.lead{color:var(--mute);margin:0 0 20px;max-width:34em}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.links a{border:2px solid var(--ink);padding:9px 14px;text-decoration:none;font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+.links a:hover{background:var(--ink);color:var(--bg)}
+.hero video{width:100%;aspect-ratio:16/9;background:#000}
+.cap{font-size:13px;color:var(--mute);margin-top:6px}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:3px solid var(--ink)}
+.nums div{padding:18px 14px 6px 0}
+.nums b{display:block;font:800 clamp(28px,4vw,46px)/1 Archivo,"Noto Sans SC",sans-serif;font-stretch:112%}
+.nums b em{font-style:normal;color:var(--red)}
+.nums span{font-size:14px;color:var(--mute)}
+.proj{border-top:3px solid var(--ink)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:baseline;margin-bottom:18px}
+h2{font:800 clamp(26px,3.4vw,40px)/1.1 Archivo,"Noto Sans SC",sans-serif;margin:0}
+.meta{font-size:15px;color:var(--mute);grid-column:1/-1}
+.date{font-weight:600;white-space:nowrap}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px;padding:0;list-style:none}
+.tags li{background:var(--soft);padding:3px 10px;font-size:14px}
+.body{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,44px)}
+.body ul{margin:0;padding-inline-start:1.1em}
+.body li{margin-bottom:8px}
+.body li strong{font-weight:600}
+.kpi{display:flex;flex-wrap:wrap;gap:18px 28px;margin:18px 0 0}
+.kpi div b{display:block;font:800 30px/1.1 Archivo,"Noto Sans SC",sans-serif;color:var(--red)}
+.kpi div span{font-size:14px;color:var(--mute)}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.figs figure{margin:0}
+.figs figure.w{grid-column:1/-1}
+.figs button{all:unset;cursor:zoom-in;display:block;background:#fff;border:1px solid light-dark(#ddd,#333)}
+.figs button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.figs img{width:100%;height:auto}
+figcaption{font-size:13px;color:var(--mute);margin-top:5px}
+.note{font-size:14px;color:var(--mute);border-inline-start:3px solid var(--red);padding-inline-start:10px;margin-top:16px}
+.exp{border-top:3px solid var(--ink)}
+.rows{display:grid;gap:0}
+.rows div{display:grid;grid-template-columns:10em minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid light-dark(#ddd,#333)}
+.rows b{font-weight:600}
+footer{border-top:8px solid var(--ink);font-size:14px;color:var(--mute)}
+dialog{border:0;padding:0;max-width:96vw;max-height:94vh;background:#fff}
+dialog::backdrop{background:rgba(0,0,0,.82)}
+dialog img{max-height:94vh;width:auto}
+@media(max-width:820px){.hero .wrap,.body{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.rows div{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(max-width:480px){.figs{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a href="#top">任卓然</a><a href="#books">书架操作</a><a href="#tensegrity">张拉整体</a><a href="#soft">软体臂</a><a href="#mpc">MPC</a><a href="#cpg">四足</a><a href="#exp">经历</a></div></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+  <div>
+    <h1>任卓然</h1>
+    <p class="role">机器人仿真 · 大规模并行强化学习 · Sim2Real</p>
+    <p class="lead">EPFL 机器人学硕士（2027.06 毕业），本科北京理工大学自动化。目前在 NUS HCRL 实验室做书架接触式操作的 GPU 并行仿真、RL 训练与 Real2Sim2Real 闭环，相关工作 RSS 2027 在审（共同第一作者）。2027 年 2 月起可全职实习。</p>
+    <div class="links">
+      <a href="mailto:zhuoran.ren@epfl.ch">zhuoran.ren@epfl.ch</a>
+      <a href="https://www.linkedin.com/in/zhuoran-ren-965780336">LinkedIn</a>
+    </div>
+  </div>
+  <div>
+    <div style="background:var(--soft);padding:24px"><p style="margin:0;font-weight:600">书架项目的演示视频在论文匿名评审期间不公开，面试中可共享屏幕演示。</p></div>
+  </div>
+</div></header>
+
+<section class="band" aria-label="关键数字"><div class="wrap nums">
+  <div><b>13<em>万</em></b><span>最多并行仿真环境（24–32 张 RTX 4090）</span></div>
+  <div><b>570<em>亿</em></b><span>累计 RL 训练步数</span></div>
+  <div><b>0.84<em>→</em>0.97</b><span>Real2Sim2Real 两轮后真机成功率</span></div>
+  <div><b>10<em>→</em>2 mm</b><span>标定后末端误差</span></div>
+</div></section>
+
+<section class="band proj" id="books"><div class="wrap">
+  <div class="head"><h2>书架接触式操作：仿真、RL 与 Real2Sim2Real</h2><span class="date">2026.10 – 至今</span><span class="meta">NUS HCRL 实验室 · 石凡教授 · 硕士论文项目</span></div>
+  <ul class="tags"><li>MuJoCo Warp</li><li>PPO</li><li>非对称 Actor-Critic</li><li>课程学习</li><li>系统辨识</li><li>AIRBOT 真机</li></ul>
+  <div class="body">
+    <ul>
+      <li><strong>仿真环境与任务生成：</strong>基于 MuJoCo / MuJoCo Warp 构建 GPU 并行书架仿真，覆盖平放抓取、插书、叠放取书等接触密集任务；程序化生成场景与任务，并做可行性与稳定性筛选。</li>
+      <li><strong>RL Teacher 训练：</strong>非对称 Actor-Critic PPO，以 code-as-policy 专家作为训练起点，结合 OmniReset / SGS 课程学习；单卡 4096 环境，多卡最多 13 万并行。</li>
+      <li><strong>Real2Sim2Real 闭环：</strong>把真机日志回流分析，测量夹爪、延迟、关节摩擦、扭矩上限等物理参数并写回仿真重训；闭环迭代两轮，部署成功率由 0.84–0.93 提升到 0.97。</li>
+      <li><strong>Sim2Real 部署：</strong>搭建 AIRBOT 真机工位，包括桥接程序、安全保护层、相机与手眼标定。</li>
+      <li><strong>Agentic 研发流程：</strong>以 Claude 为开发 agent，多 agent 并行做失败分析、调研与真机交接，并交叉复核。</li>
+    </ul>
+    <div>
+      
+      <p class="note">论文在匿名评审中，这里只放本人负责部分的文字说明，不提供论文、代码与视频。</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band proj" id="tensegrity"><div class="wrap">
+  <div class="head"><h2>变形张拉整体机器人动态建模</h2><span class="date">2025.09 – 2026.01</span><span class="meta">EPFL LIS 智能系统实验室 · Dario Floreano 教授</span></div>
+  <ul class="tags"><li>MuJoCo</li><li>超弹性模型</li><li>Prony 级数</li><li>McKibben 气动肌肉</li><li>动作捕捉验证</li></ul>
+  <div class="body">
+    <div>
+      <ul>
+        <li><strong>静态建模：</strong>为三种材料拟合超弹性模型，并用串并联组合规则得到复合肌腱的整体模型。</li>
+        <li><strong>动态建模：</strong>用 Prony 级数（弹性骨架并联三条弹簧-阻尼支路）描述黏弹性，通过自由落体实验和黑箱优化辨识参数，并用不同负载交叉验证。</li>
+        <li><strong>锁定机构：</strong>实验测得 6 bar 下 McKibben 收缩近似阶跃响应，因此建模为离散开关，在 MuJoCo 中通过回调实现。</li>
+        <li><strong>系统验证：</strong>与动作捕捉数据对比静态与动态误差。</li>
+      </ul>
+      <div class="kpi"><div><b>10.56 → 6.77 cm</b><span>锁定状态下稳态 RMSE（线性模型 → 完整模型）</span></div></div>
+    </div>
+    <div class="figs">
+      <figure class="w"><button data-src="img/ten_robot.jpg" aria-label="放大图片"><img src="img/ten_robot.jpg" alt="变形张拉整体机器人实物" loading="lazy"></button><figcaption>机器人实物与形态变化</figcaption></figure>
+      <figure><button data-src="img/ten_table.jpg" aria-label="放大图片"><img src="img/ten_table.jpg" alt="不同模型的稳态 RMSE 对比表" loading="lazy"></button><figcaption>不同模型的稳态误差</figcaption></figure>
+      <figure><button data-src="img/ten_dyn.jpg" aria-label="放大图片"><img src="img/ten_dyn.jpg" alt="仿真与实验的动态轨迹对比" loading="lazy"></button><figcaption>动态验证：仿真与实测轨迹</figcaption></figure>
+    </div>
+  </div>
+</div></section>
+
+<section class="band proj" id="soft"><div class="wrap">
+  <div class="head"><h2>软体机械臂动态系统辨识：频域方法与学习方法对比</h2><span class="date">2025.02 – 2025.06</span><span class="meta">EPFL CREATE 实验室 · Josie Hughes 教授 · 指导：Qinghua Guan、Cheng Pan、Hao Ma</span></div>
+  <ul class="tags"><li>MIMO 频域辨识</li><li>激励信号设计</li><li>传递函数拟合</li><li>MLP / RNN / LSTM</li><li>动作捕捉</li></ul>
+  <div class="body">
+    <div>
+      <ul>
+        <li><strong>输入空间与激励设计：</strong>每段三根肌腱满足零和约束（u₁+u₂+u₃=0），把 9 个电机输入降到 6 维；设计三种多通道激励：随机频谱、共享频谱的 DFT 调制（可逆，工作空间覆盖最广）、段内 90° 相移（正交）。</li>
+        <li><strong>频域辨识（灰箱）：</strong>把 6 输入 3 输出系统拆成 18 个通道，每个通道用带纯延迟的线性传递函数建模，网格搜索分子 / 分母阶次与延迟；不同激励下结果可重复，部分通道有明显共振峰。</li>
+        <li><strong>延迟验证：</strong>辨识出的延迟约 0.71–0.72 s，与阶跃实验实测的 0.69 s 吻合（包含动捕与机械臂响应）。</li>
+        <li><strong>学习方法（黑箱）：</strong>用历史 T 步的输入与末端位置预测下一步状态，比较 MLP、RNN、LSTM 与 T=1–4；跨激励交叉验证显示学习方法对激励选择不敏感。</li>
+        <li><strong>两种方法互相印证：</strong>频域拟合给出三阶系统，学习方法的误差也在 T≥3 后不再下降；软体臂可近似为<strong>三阶线性系统、约 0.7 s 延迟、约 1.06 Hz 共振</strong>。</li>
+      </ul>
+      <div class="kpi"><div><b>2.70 cm</b><span>最佳预测误差（LSTM，T=4）</span></div><div><b>0.69 s</b><span>实测延迟，与辨识的 0.71 s 吻合</span></div><div><b>1.06 Hz</b><span>辨识出的共振频率</span></div></div>
+    </div>
+    <div class="figs">
+      <figure class="w"><button data-src="img/soft_s7.jpg" aria-label="放大图片"><img src="img/soft_s7.jpg" alt="频域辨识拟合结果与两个通道的三阶传递函数" loading="lazy"></button><figcaption>频域拟合：两个通道均为三阶系统，延迟约 0.71–0.72 s</figcaption></figure>
+      <figure><button data-src="img/soft_s8.jpg" aria-label="放大图片"><img src="img/soft_s8.jpg" alt="阶跃响应实测延迟 0.69 秒" loading="lazy"></button><figcaption>实测延迟 0.69 s，验证辨识结果</figcaption></figure>
+      <figure><button data-src="img/soft_s11.jpg" aria-label="放大图片"><img src="img/soft_s11.jpg" alt="不同网络与序列长度的预测误差表" loading="lazy"></button><figcaption>不同网络与历史长度的预测误差（cm）</figcaption></figure>
+      <figure><button data-src="img/soft_s4.jpg" aria-label="放大图片"><img src="img/soft_s4.jpg" alt="三种激励设置的工作空间覆盖" loading="lazy"></button><figcaption>三种激励设置的工作空间覆盖</figcaption></figure>
+      <figure><button data-src="img/soft_cv.jpg" aria-label="放大图片"><img src="img/soft_cv.jpg" alt="LSTM 交叉验证误差热力图" loading="lazy"></button><figcaption>LSTM 跨激励交叉验证误差（cm）</figcaption></figure>
+    </div>
+  </div>
+</div></section>
+
+<section class="band proj" id="mpc"><div class="wrap">
+  <div class="head"><h2>高速公路自动驾驶 MPC 控制器设计</h2><span class="date">2024.12 – 2025.01</span><span class="meta">EPFL · 与 Farah Elsoussi 合作 · 本人主要负责约束 MPC 与无静差 / Tube MPC 部分</span></div>
+  <ul class="tags"><li>线性 MPC</li><li>不变集</li><li>扰动估计</li><li>Robust Tube MPC</li><li>CasADi NMPC</li></ul>
+  <div class="body">
+    <div>
+      <ul>
+        <li><strong>约束 MPC：</strong>线性化自行车模型并解耦纵向 / 横向子系统，用终端不变集保证递归可行。</li>
+        <li><strong>无静差跟踪：</strong>加入扰动估计器，消除模型失配带来的稳态误差。</li>
+        <li><strong>自适应巡航：</strong>Robust Tube MPC 在前车速度变化下保持车距 ≥ 6 m。</li>
+        <li><strong>NMPC：</strong>CasADi 实现 80→100 km/h 换道（5 s 内稳定）与带椭圆碰撞约束的超车。</li>
+      </ul>
+      <div class="kpi"><div><b>0.18 → 0.0014</b><span>加入扰动估计后的稳态速度误差</span></div></div>
+    </div>
+    <div class="figs">
+      <figure><button data-src="img/mpc_err0.jpg" aria-label="放大图片"><img src="img/mpc_err0.jpg" alt="加入扰动估计前的速度跟踪" loading="lazy"></button><figcaption>扰动估计前：存在静差</figcaption></figure>
+      <figure><button data-src="img/mpc_err1.jpg" aria-label="放大图片"><img src="img/mpc_err1.jpg" alt="加入扰动估计后的速度跟踪" loading="lazy"></button><figcaption>扰动估计后：静差基本消除</figcaption></figure>
+      <figure><button data-src="img/mpc_tube.jpg" aria-label="放大图片"><img src="img/mpc_tube.jpg" alt="Tube MPC 终端集" loading="lazy"></button><figcaption>Tube MPC 终端集</figcaption></figure>
+      <figure><button data-src="img/mpc_car.jpg" aria-label="放大图片"><img src="img/mpc_car.jpg" alt="自行车模型示意" loading="lazy"></button><figcaption>车辆自行车模型</figcaption></figure>
+      <figure class="w"><button data-src="img/mpc_overtake.jpg" aria-label="放大图片"><img src="img/mpc_overtake.jpg" alt="NMPC 超车结果曲线" loading="lazy"></button><figcaption>NMPC 超车：速度、横向位置与转向</figcaption></figure>
+    </div>
+  </div>
+</div></section>
+
+<section class="band proj" id="cpg"><div class="wrap">
+  <div class="head"><h2>基于 CPG 与深度强化学习的四足运动控制</h2><span class="date">2024.10 – 2024.12</span><span class="meta">EPFL 腿式机器人 · 三人小组项目</span></div>
+  <ul class="tags"><li>CPG</li><li>PPO / SAC</li><li>课程学习</li><li>域随机化</li><li>高度图感知</li></ul>
+  <div class="body">
+    <div>
+      <ul>
+        <li><strong>CPG 步态：</strong>Hopf 振荡器生成 trot 节律，比较关节 PD、笛卡尔 PD 与两者结合的跟踪效果；网格搜索 ω_swing、μ 与耦合强度，trot 速度范围 0.038–0.64 m/s。</li>
+        <li><strong>RL 与 CPG-RL：</strong>比较力矩、关节 PD、笛卡尔 PD 与 CPG-RL 四种动作空间；设计抑制抖脚的步频奖励。</li>
+        <li><strong>复杂地形：</strong>台阶与随机障碍块任务，加入初始位姿 / 质量域随机化、随机地形参数、雷达高度图观测与自动课程学习。</li>
+        <li>对网络结构、感知与课程做消融实验。</li>
+      </ul>
+    </div>
+    <div class="figs">
+      <figure><button data-src="img/lr_ctrl.jpg" aria-label="放大图片"><img src="img/lr_ctrl.jpg" alt="不同控制方式的训练回报曲线" loading="lazy"></button><figcaption>不同动作空间的训练回报</figcaption></figure>
+      <figure><button data-src="img/lr_curr.jpg" aria-label="放大图片"><img src="img/lr_curr.jpg" alt="有无课程学习的回报对比" loading="lazy"></button><figcaption>有无课程学习</figcaption></figure>
+      <figure><button data-src="img/lr_speed.jpg" aria-label="放大图片"><img src="img/lr_speed.jpg" alt="分段速度跟踪曲线" loading="lazy"></button><figcaption>分段速度指令跟踪</figcaption></figure>
+      <figure><button data-src="img/lr_grid.jpg" aria-label="放大图片"><img src="img/lr_grid.jpg" alt="CPG 参数网格搜索热力图" loading="lazy"></button><figcaption>CPG 参数网格搜索（平均速度）</figcaption></figure>
+    </div>
+  </div>
+</div></section>
+
+<section class="band exp" id="exp"><div class="wrap">
+  <h2 style="margin-bottom:12px">工作与教育</h2>
+  <div class="rows">
+    <div><b>2026.03 – 2026.09</b><span><b>Aimbo AG · 现场应用工程师（瑞士）</b>：基于 Unitree G1、Galbot S1 等平台部署、调试与二次开发，支撑 Hannover Messe、SAP Sapphire 等展会真机演示。</span></div>
+    <div><b>2025.09 – 2026.01</b><span><b>EPFL · 助教</b>：Auke Ijspeert 教授腿式机器人课程。</span></div>
+    <div><b>2024.09 – 2027.06</b><span><b>EPFL · 机器人学硕士</b>：GPA 5.56/6.0；强化学习、机器学习、模型预测控制、机器人操控、腿式机器人等。</span></div>
+    <div><b>2020.09 – 2024.06</b><span><b>北京理工大学 · 自动化学士</b>：GPA 3.84/4.0，本科一等奖学金（前 5%）。</span></div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">技能：Python、C++、PyTorch · MuJoCo / MuJoCo Warp、Isaac Sim / Lab、PyBullet · PPO、课程学习、域随机化、多 GPU 训练、系统辨识、MPC · AIRBOT、xArm6、Unitree G1、RealSense / ZED、ROS 2</div></footer>
+
+<dialog id="zoom"><img id="zimg" alt="放大的图片"></dialog>
+<script>
+{
+  const d = document.getElementById('zoom'), im = document.getElementById('zimg');
+  document.querySelectorAll('.figs button').forEach(b => b.addEventListener('click', () => {
+    im.src = b.dataset.src; im.alt = b.querySelector('img').alt; d.showModal();
+  }));
+  d.addEventListener('click', () => d.close());
+}
+</script>
+</body>
+</html>
