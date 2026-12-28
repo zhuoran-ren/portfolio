@@ -141,12 +141,8 @@ dialog img{max-height:94vh;width:auto}
     </div>
   </div>
   <div class="step">
-    <div><h3>肌腱力学辨识</h3><p>先拟合各材料的超弹性模型，再按串并联规则组合出整根肌腱的力-伸长曲线；黏弹性用 Prony 级数（弹性骨架并联三条弹簧-阻尼支路）描述，通过挂不同质量的自由落体实验辨识参数。</p></div>
+    <div><h3>肌腱力学辨识</h3><p>先拟合各材料的超弹性模型，再按串并联规则组合出整根肌腱的力-伸长曲线；黏弹性用 Prony 级数（弹性骨架并联三条弹簧-阻尼支路）描述，通过挂不同质量的自由落体实验辨识参数。锁定机构方面，实测 6 bar 下 McKibben 收缩足够快，可近似为阶跃，因此建模为开关。</p></div>
     <div class="figs"><figure><button data-src="img/ten_comb.jpg" aria-label="放大图片"><img src="img/ten_comb.jpg" alt="整根肌腱的拟合与实测曲线" loading="lazy"></button><figcaption>整根肌腱：拟合与实测</figcaption></figure><figure><button data-src="img/ten_prony2.jpg" aria-label="放大图片"><img src="img/ten_prony2.jpg" alt="肌腱自由落体实验的辨识与验证" loading="lazy"></button><figcaption>黏弹性：自由落体实验的辨识与验证</figcaption></figure></div>
-  </div>
-  <div class="step">
-    <div><h3>锁定机构</h3><p>6 bar 下 McKibben 收缩足够快，可近似为阶跃，因此把锁定建模为开关。</p></div>
-    <div class="figs"><figure><button data-src="img/ten_lock.jpg" aria-label="放大图片"><img src="img/ten_lock.jpg" alt="不同气压下的收缩响应" loading="lazy"></button><figcaption>3 / 4 / 6 bar 下的收缩响应</figcaption></figure></div>
   </div>
   <div class="step solo">
     <div><h3>在 MuJoCo 中实现</h3><p>MuJoCo 原生肌腱只有线性刚度和阻尼。我通过回调，在每个仿真步按肌腱当前的长度和速度计算辨识得到的非线性弹性力与 Prony 黏滞力；锁定时把肌腱按不可伸长处理。这样辨识模型就成为整机仿真的一部分，可以直接用于后续的控制与形态研究。</p></div>
