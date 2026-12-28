@@ -71,7 +71,7 @@ dialog img{max-height:94vh;width:auto}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><a href="#top">任卓然</a><a href="#books">书架操作</a><a href="#tensegrity">张拉整体</a><a href="#soft">软体臂</a><a href="#mpc">MPC</a><a href="#cpg">四足</a><a href="#exp">经历</a></div></nav>
+<nav><div class="wrap"><a href="#top">任卓然</a><a href="#books">书架操作</a><a href="#tensegrity">张拉整体</a><a href="#soft">软体臂</a><a href="#mpc">MPC</a><a href="#cpg">四足 RL</a><a href="#exp">经历</a></div></nav>
 
 <header class="band hero" id="top"><div class="wrap">
   <div>
@@ -182,23 +182,25 @@ dialog img{max-height:94vh;width:auto}
 </div></section>
 
 <section class="band proj" id="cpg"><div class="wrap">
-  <div class="head"><h2>基于 CPG 与深度强化学习的四足运动控制</h2><span class="date">2024.10 – 2024.12</span><span class="meta">EPFL 腿式机器人 · 三人小组项目</span></div>
-  <ul class="tags"><li>CPG</li><li>PPO / SAC</li><li>课程学习</li><li>域随机化</li><li>高度图感知</li></ul>
+  <div class="head"><h2>基于深度强化学习的四足复杂地形运动</h2><span class="date">2024.10 – 2024.12</span><span class="meta">EPFL 腿式机器人 · 三人小组项目</span></div>
+  <ul class="tags"><li>PPO / SAC</li><li>奖励设计</li><li>课程学习</li><li>域随机化</li><li>高度图感知</li><li>PyBullet</li></ul>
   <div class="body">
     <div>
       <ul>
-        <li><strong>CPG 步态：</strong>Hopf 振荡器生成 trot 节律，比较关节 PD、笛卡尔 PD 与两者结合的跟踪效果；网格搜索 ω_swing、μ 与耦合强度，trot 速度范围 0.038–0.64 m/s。</li>
-        <li><strong>RL 与 CPG-RL：</strong>比较力矩、关节 PD、笛卡尔 PD 与 CPG-RL 四种动作空间；设计抑制抖脚的步频奖励。</li>
-        <li><strong>复杂地形：</strong>台阶与随机障碍块任务，加入初始位姿 / 质量域随机化、随机地形参数、雷达高度图观测与自动课程学习。</li>
-        <li>对网络结构、感知与课程做消融实验。</li>
+        <li><strong>任务：</strong>四足机器人在仿真中完成前向行走、爬台阶、穿越随机障碍块等任务。</li>
+        <li><strong>动作空间对比：</strong>比较力矩、关节 PD、笛卡尔 PD 和结构化动作空间对 RL 训练效果的影响。</li>
+        <li><strong>奖励设计：</strong>在速度跟踪之外加入步频奖励，抑制策略靠高频抖脚刷速度。</li>
+        <li><strong>泛化与鲁棒性：</strong>随机化初始位姿、关节位置和质量分布，地形的台阶数量、尺寸与高度也随机生成；加入雷达高度图观测，让策略能看到前方地形。</li>
+        <li><strong>自动课程学习：</strong>成功率达到阈值后自动提高地形难度。</li>
+        <li><strong>消融实验：</strong>比较 PPO 与 SAC、网络结构（不同规模 MLP、LSTM）、有无高度图和课程学习的贡献。</li>
       </ul>
     </div>
     <div class="figs">
-      <figure class="w"><video src="media/cpg_stairs.mp4" poster="img/cpg_poster.jpg" controls muted playsinline loop preload="metadata" style="width:100%;background:#000"></video><figcaption>RL 策略在仿真中爬随机尺寸的台阶（8 秒）</figcaption></figure>
-      <figure><button data-src="img/lr_ctrl.jpg" aria-label="放大图片"><img src="img/lr_ctrl.jpg" alt="不同控制方式的训练回报曲线" loading="lazy"></button><figcaption>不同动作空间的训练回报</figcaption></figure>
-      <figure><button data-src="img/lr_curr.jpg" aria-label="放大图片"><img src="img/lr_curr.jpg" alt="有无课程学习的回报对比" loading="lazy"></button><figcaption>有无课程学习</figcaption></figure>
-      <figure><button data-src="img/lr_speed.jpg" aria-label="放大图片"><img src="img/lr_speed.jpg" alt="分段速度跟踪曲线" loading="lazy"></button><figcaption>分段速度指令跟踪</figcaption></figure>
-      <figure><button data-src="img/lr_grid.jpg" aria-label="放大图片"><img src="img/lr_grid.jpg" alt="CPG 参数网格搜索热力图" loading="lazy"></button><figcaption>CPG 参数网格搜索（平均速度）</figcaption></figure>
+      <figure><video src="media/cpg_stairs.mp4" poster="img/cpg_poster.jpg" controls muted playsinline loop preload="metadata" style="width:100%;background:#000"></video><figcaption>RL 策略爬随机尺寸的台阶（8 秒）</figcaption></figure>
+      <figure><button data-src="img/lr_curr.jpg" aria-label="放大图片"><img src="img/lr_curr.jpg" alt="有无课程学习的回报对比" loading="lazy"></button><figcaption>有无课程学习的训练回报</figcaption></figure>
+      <figure><button data-src="img/lr_lidar.jpg" aria-label="放大图片"><img src="img/lr_lidar.jpg" alt="有无高度图观测的回报对比" loading="lazy"></button><figcaption>高度图观测的消融</figcaption></figure>
+      <figure><button data-src="img/lr_network.jpg" aria-label="放大图片"><img src="img/lr_network.jpg" alt="不同网络结构的回报对比" loading="lazy"></button><figcaption>网络结构的消融</figcaption></figure>
+      <figure><button data-src="img/lr_ctrl.jpg" aria-label="放大图片"><img src="img/lr_ctrl.jpg" alt="不同动作空间的训练回报曲线" loading="lazy"></button><figcaption>不同动作空间的训练回报</figcaption></figure>
     </div>
   </div>
 </div></section>
