@@ -72,12 +72,12 @@ dialog img{max-height:94vh;width:auto}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><a href="#top">任卓然</a><a href="#books">书架操作</a><a href="#tensegrity">张拉整体</a><a href="#soft">软体臂</a><a href="#mpc">MPC</a><a href="#cpg">四足 RL</a><a href="#exp">经历</a></div></nav>
+<nav><div class="wrap"><a href="#top">任卓然</a><a href="#books">书架操作</a><a href="#tensegrity">张拉整体</a><a href="#soft">软体臂</a><a href="#mpc">MPC</a><a href="#cpg">四足 RL</a><a href="#exp">经历</a><a href="#skills">技能</a></div></nav>
 
 <header class="band hero" id="top"><div class="wrap">
   <div>
     <h1>任卓然</h1>
-    <p class="role">机器人仿真 · 大规模并行强化学习 · Sim2Real</p>
+    <p class="role">机器人仿真与大规模并行强化学习 · Sim2Real 真机部署 · MPC、系统辨识与动力学建模</p>
     <p class="lead">EPFL 机器人学硕士（2027.06 毕业），本科北京理工大学自动化。目前在 NUS HCRL 实验室负责书架接触式操作从 GPU 并行仿真、RL 训练到真机部署的完整闭环，并用真机数据迭代仿真与策略，相关工作 RSS 2027 在审（共同第一作者）。2027 年 2 月起可全职实习。</p>
     <div class="links">
       <a href="mailto:zhuoran.ren@epfl.ch">zhuoran.ren@epfl.ch</a>
@@ -217,7 +217,18 @@ dialog img{max-height:94vh;width:auto}
   </div>
 </div></section>
 
-<footer class="band"><div class="wrap">技能：Python、C++、PyTorch · MuJoCo / MuJoCo Warp、Isaac Sim / Lab、PyBullet · PPO、课程学习、域随机化、多 GPU 训练、系统辨识、MPC · AIRBOT、xArm6、Unitree G1、RealSense / ZED、ROS 2</div></footer>
+<section class="band exp" id="skills"><div class="wrap">
+  <h2 style="margin-bottom:12px">技能</h2>
+  <div class="rows">
+    <div><b>机器人学</b><span>刚体与软体动力学建模、模型预测控制（线性 / Tube / NMPC）、不变集与递归可行性、系统辨识（频域 / 学习方法）、相机标定与手眼标定、关节与笛卡尔空间 PD 控制</span></div>
+    <div><b>机器人学习</b><span>PPO / SAC、非对称 Actor-Critic、奖励设计、课程学习、域随机化、多 GPU 训练、Sim2Real / Real2Sim</span></div>
+    <div><b>仿真</b><span>MuJoCo / MuJoCo Warp、Isaac Sim / Isaac Lab、PyBullet、Gazebo</span></div>
+    <div><b>工程</b><span>Python、C++、PyTorch、CasADi、MATLAB、Linux、ROS / ROS 2、Git</span></div>
+    <div><b>硬件</b><span>AIRBOT Play、xArm6、Unitree G1、Galbot S1、RealSense / ZED 深度相机</span></div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">邮箱 zhuoran.ren@epfl.ch · 2027 年 2 月起可全职实习，6 月毕业后可转正</div></footer>
 
 <dialog id="zoom"><img id="zimg" alt="放大的图片"></dialog>
 <script>
