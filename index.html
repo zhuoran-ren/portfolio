@@ -24,8 +24,8 @@ nav a:first-child{font-family:Archivo,"Noto Sans SC",sans-serif;font-weight:800;
 .hero{border-top:8px solid var(--ink)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,44px);align-items:center}
 h1{font:800 clamp(38px,6vw,64px)/1.05 Archivo,"Noto Sans SC",sans-serif;font-stretch:112%;margin:0 0 12px}
-.role{font-size:clamp(18px,2vw,22px);font-weight:600;margin:0 0 16px}
-.lead{color:var(--mute);margin:0 0 20px;max-width:34em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0 0 20px}.chips li{border:1.5px solid var(--ink);padding:4px 12px;font-size:14px;font-weight:600}
+.lead{font-size:17px;line-height:1.7;margin:0 0 22px;max-width:34em}
 .links{display:flex;flex-wrap:wrap;gap:10px}
 .links a{border:2px solid var(--ink);padding:9px 14px;text-decoration:none;font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
 .links a:hover{background:var(--ink);color:var(--bg)}
@@ -77,8 +77,8 @@ dialog img{max-height:94vh;width:auto}
 <header class="band hero" id="top"><div class="wrap">
   <div>
     <h1>任卓然</h1>
-    <p class="role">机器人仿真与大规模并行强化学习 · Sim2Real 真机部署 · MPC、系统辨识与动力学建模</p>
-    <p class="lead">EPFL 机器人学硕士（2027.06 毕业），本科北京理工大学自动化。目前在 NUS HCRL 实验室负责书架接触式操作从 GPU 并行仿真、RL 训练到真机部署的完整闭环，并用真机数据迭代仿真与策略，相关工作 RSS 2027 在审（共同第一作者）。2027 年 2 月起可全职实习。</p>
+    <ul class="chips"><li>机器人仿真</li><li>大规模并行强化学习</li><li>Sim2Real 真机部署</li><li>模型预测控制</li><li>系统辨识</li><li>动力学建模</li></ul>
+    <p class="lead">EPFL 机器人学硕士（2027.06 毕业），本科北京理工大学自动化。目前在 NUS HCRL 实验室负责书架接触式操作从 GPU 并行仿真、RL 训练到真机部署的完整闭环，并用真机数据迭代仿真与策略，相关工作 RSS 2027 在审（共同第一作者）。</p>
     <div class="links">
       <a href="mailto:zhuoran.ren@epfl.ch">zhuoran.ren@epfl.ch</a>
       <a href="https://www.linkedin.com/in/zhuoran-ren-965780336">LinkedIn</a>
@@ -228,7 +228,7 @@ dialog img{max-height:94vh;width:auto}
   </div>
 </div></section>
 
-<footer class="band"><div class="wrap">邮箱 zhuoran.ren@epfl.ch · 2027 年 2 月起可全职实习，6 月毕业后可转正</div></footer>
+<footer class="band"><div class="wrap">邮箱 zhuoran.ren@epfl.ch</div></footer>
 
 <dialog id="zoom"><img id="zimg" alt="放大的图片"></dialog>
 <script>
