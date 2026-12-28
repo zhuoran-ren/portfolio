@@ -32,6 +32,13 @@ h1{font:800 clamp(38px,6vw,64px)/1.05 Archivo,"Noto Sans SC",sans-serif;font-str
 .hero video{width:100%;aspect-ratio:16/9;background:#000}
 .schools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.schools figure{margin:0}.schools figure>div{background:#fff;border:1px solid light-dark(#ddd,#333);aspect-ratio:1;display:grid;place-items:center;padding:12%}.schools img{max-height:100%;object-fit:contain}.schools figcaption{margin-top:10px;font-size:14px;color:var(--mute)}.schools b{display:block;color:var(--ink);font-size:16px}
 .figs figure.tall{grid-row:span 2}.figs figure.tall video{width:100%;height:auto;background:#000}.err{width:100%;border-collapse:collapse;font-size:15px}.err th,.err td{padding:6px 8px;text-align:right;border-bottom:1px solid light-dark(#ddd,#333)}.err th:first-child,.err td:first-child{text-align:left}.err .best{color:var(--red);font-weight:700}
+.intro{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start;margin-bottom:8px}
+.clip{margin:0}.clip video{width:100%;background:#000}
+.sum{font-size:17px;margin:0 0 8px;max-width:40em}
+.step{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(20px,3vw,40px);border-top:1px solid light-dark(#ddd,#333);padding-top:22px;margin-top:26px}
+.step h3{font-size:19px;margin:0 0 8px}.step p{margin:0}
+@media(max-width:820px){.step{grid-template-columns:minmax(0,1fr)}.intro{grid-template-columns:minmax(0,160px) minmax(0,1fr)}}
+@media(max-width:480px){.intro{grid-template-columns:minmax(0,1fr)}.clip{max-width:220px}}
 .cap{font-size:13px;color:var(--mute);margin-top:6px}
 .nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:3px solid var(--ink)}
 .nums div{padding:18px 14px 6px 0}
@@ -140,26 +147,24 @@ dialog img{max-height:94vh;width:auto}
 <section class="band proj" id="soft"><div class="wrap">
   <div class="head"><h2>软体机械臂动态系统辨识：频域方法与学习方法对比</h2><span class="date">2025.02 – 2025.06</span><span class="meta">EPFL CREATE 实验室 · Josie Hughes 教授 · 指导：Qinghua Guan、Cheng Pan、Hao Ma</span></div>
   <ul class="tags"><li>MIMO 频域辨识</li><li>激励信号设计</li><li>传递函数拟合</li><li>MLP / RNN / LSTM</li><li>动作捕捉</li></ul>
-  <div class="body">
+  <div class="intro">
+    <figure class="clip"><video src="media/soft_collect.mp4" poster="img/soft_collect_poster.jpg" controls muted playsinline loop preload="metadata"></video><figcaption>真机数据采集（5 秒）</figcaption></figure>
     <div>
-      <ul>
-        <li><strong>输入空间与激励设计：</strong>每段三根肌腱满足零和约束（u₁+u₂+u₃=0），把 9 个电机输入降到 6 维；设计三种多通道激励：随机频谱、共享频谱的 DFT 调制（可逆，工作空间覆盖最广）、段内 90° 相移（正交）。</li>
-        <li><strong>频域辨识（灰箱）：</strong>把 6 输入 3 输出系统拆成 18 个通道，每个通道用带纯延迟的线性传递函数建模，网格搜索分子 / 分母阶次与延迟；不同激励下结果可重复，部分通道有明显共振峰。</li>
-        <li><strong>延迟验证：</strong>辨识出的延迟约 0.71–0.72 s，与阶跃实验实测的 0.69 s 吻合（包含动捕与机械臂响应）。</li>
-        <li><strong>学习方法（黑箱）：</strong>用历史 T 步的输入与末端位置预测下一步状态，比较 MLP、RNN、LSTM 与 T=1–4；跨激励交叉验证显示学习方法对激励选择不敏感。</li>
-        <li><strong>两种方法互相印证：</strong>频域拟合给出三阶系统，学习方法的误差也在 T≥3 后不再下降；软体臂可近似为<strong>三阶线性系统、约 0.7 s 延迟、约 1.06 Hz 共振</strong>。</li>
-      </ul>
-      <div class="kpi"><div><b>2.70 cm</b><span>最佳预测误差（LSTM，T=4）</span></div><div><b>0.69 s</b><span>实测延迟，与辨识的 0.71 s 吻合</span></div><div><b>1.06 Hz</b><span>辨识出的共振频率</span></div></div>
+      <p class="sum">软体臂柔顺、非线性、自由度高，很难用刚体模型描述。这个项目在同一条三段肌腱驱动的软体臂上，用<strong>频域方法（灰箱）</strong>和<strong>学习方法（黑箱）</strong>分别建立动力学模型，对比两种方法，并用两者互相印证系统的动态特性。</p>
+      <div class="kpi"><div><b>三阶 · 0.7 s</b><span>两种方法一致得出的阶次与延迟</span></div><div><b>0.69 s</b><span>阶跃实验实测延迟</span></div><div><b>1.06 Hz</b><span>共振频率</span></div><div><b>2.70 cm</b><span>最佳预测误差（LSTM）</span></div></div>
     </div>
-    <div class="figs">
-      <figure class="tall"><video src="media/soft_collect.mp4" poster="img/soft_collect_poster.jpg" controls muted playsinline loop preload="metadata"></video><figcaption>真机数据采集：多通道激励下软体臂的运动，动捕记录末端位置（5 秒）</figcaption></figure>
-      <figure><button data-src="img/soft_setup.jpg" aria-label="放大图片"><img src="img/soft_setup.jpg" alt="软体臂实物、肌腱布置与投影关系" loading="lazy"></button><figcaption>实物、三段肌腱布置与输入投影</figcaption></figure>
-      <figure><button data-src="img/soft_excite.jpg" aria-label="放大图片"><img src="img/soft_excite.jpg" alt="三种激励设置下的工作空间覆盖" loading="lazy"></button><figcaption>三种激励设置的工作空间覆盖</figcaption></figure>
-      <figure class="w"><button data-src="img/soft_fit.jpg" aria-label="放大图片"><img src="img/soft_fit.jpg" alt="频域辨识的幅频与相频拟合" loading="lazy"></button><figcaption>频域辨识：测量频响与拟合模型</figcaption></figure>
-      <figure><button data-src="img/soft_delay.jpg" aria-label="放大图片"><img src="img/soft_delay.jpg" alt="阶跃后前三秒的响应信号" loading="lazy"></button><figcaption>响应信号：延迟约 0.69 s</figcaption></figure>
-      <figure><button data-src="img/soft_cv.jpg" aria-label="放大图片"><img src="img/soft_cv.jpg" alt="LSTM 交叉验证误差热力图" loading="lazy"></button><figcaption>LSTM 跨激励交叉验证误差（cm）</figcaption></figure>
-      <figure><table class="err"><thead><tr><th>历史长度 T</th><th>MLP</th><th>RNN</th><th>LSTM</th></tr></thead><tbody><tr><td>1</td><td>5.00</td><td>5.09</td><td>5.09</td></tr><tr><td>2</td><td>3.20</td><td>3.34</td><td>3.24</td></tr><tr><td>3</td><td>3.28</td><td>2.72</td><td>2.72</td></tr><tr><td>4</td><td>3.35</td><td>2.75</td><td class=best>2.70</td></tr></tbody></table><figcaption>前向模型预测误差（cm），T≥3 后不再明显下降</figcaption></figure>
-    </div></div>
+  </div>
+  <div class="step">
+    <div><h3>输入空间与激励设计</h3><p>每段三根肌腱满足零和约束 u₁+u₂+u₃=0，把 9 个电机输入降到 6 维，输出是动捕测得的末端位置 (x, y, z)。在此基础上设计三种多通道激励：随机频谱、共享频谱的 DFT 调制（可逆，覆盖最广）、段内 90° 相移（正交）。</p></div>
+    <div class="figs"><figure><button data-src="img/soft_setup.jpg" aria-label="放大图片"><img src="img/soft_setup.jpg" alt="软体臂实物、肌腱布置与投影关系" loading="lazy"></button><figcaption>实物、三段肌腱布置与输入投影</figcaption></figure><figure><button data-src="img/soft_excite.jpg" aria-label="放大图片"><img src="img/soft_excite.jpg" alt="三种激励设置下的工作空间覆盖" loading="lazy"></button><figcaption>三种激励的工作空间覆盖</figcaption></figure></div>
+  </div>
+  <div class="step">
+    <div><h3>频域辨识（灰箱）</h3><p>把系统拆成 18 个输入-输出通道，每个通道用带纯延迟的线性传递函数建模，网格搜索分子 / 分母阶次与延迟。不同激励下结果可重复，部分通道有明显共振峰；拟合给出三阶系统、延迟约 0.71 s，与阶跃实验实测的 0.69 s 吻合。</p></div>
+    <div class="figs"><figure><button data-src="img/soft_fit.jpg" aria-label="放大图片"><img src="img/soft_fit.jpg" alt="频域辨识的幅频与相频拟合" loading="lazy"></button><figcaption>测量频响与拟合模型</figcaption></figure><figure><button data-src="img/soft_delay.jpg" aria-label="放大图片"><img src="img/soft_delay.jpg" alt="阶跃后前三秒的响应信号" loading="lazy"></button><figcaption>阶跃响应：实测延迟约 0.69 s</figcaption></figure></div>
+  </div>
+  <div class="step">
+    <div><h3>学习方法（黑箱）</h3><p>用过去 T 步的电机输入和末端位置预测下一步位置，比较 MLP、RNN、LSTM 与 T=1–4。T 增大时误差下降，有记忆的网络更好，T≥3 后趋于平稳，侧面说明系统接近三阶；跨激励交叉验证显示学习方法对激励选择不敏感。</p></div>
+    <div class="figs"><figure><table class="err"><thead><tr><th>历史长度 T</th><th>MLP</th><th>RNN</th><th>LSTM</th></tr></thead><tbody><tr><td>1</td><td>5.00</td><td>5.09</td><td>5.09</td></tr><tr><td>2</td><td>3.20</td><td>3.34</td><td>3.24</td></tr><tr><td>3</td><td>3.28</td><td>2.72</td><td>2.72</td></tr><tr><td>4</td><td>3.35</td><td>2.75</td><td class=best>2.70</td></tr></tbody></table><figcaption>前向模型预测误差（cm）</figcaption></figure><figure><button data-src="img/soft_cv.jpg" aria-label="放大图片"><img src="img/soft_cv.jpg" alt="LSTM 交叉验证误差热力图" loading="lazy"></button><figcaption>LSTM 跨激励交叉验证误差（cm）</figcaption></figure></div>
   </div>
 </div></section>
 
