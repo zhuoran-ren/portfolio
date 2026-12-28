@@ -39,6 +39,9 @@ h1{font:800 clamp(38px,6vw,64px)/1.05 Archivo,"Noto Sans SC",sans-serif;font-str
 .step h3{font-size:19px;margin:0 0 8px}.step p{margin:0}
 @media(max-width:820px){.step{grid-template-columns:minmax(0,1fr)}.intro{grid-template-columns:minmax(0,160px) minmax(0,1fr)}}
 @media(max-width:480px){.intro{grid-template-columns:minmax(0,1fr)}.clip{max-width:220px}}
+.intro.wide{grid-template-columns:minmax(0,360px) minmax(0,1fr)}.clip button{all:unset;cursor:zoom-in;display:block}
+@media(max-width:820px){.intro.wide{grid-template-columns:minmax(0,1fr)}}
+.figs img{max-height:300px;object-fit:contain;margin:0 auto}.figs figure.w img{max-height:440px}
 .cap{font-size:13px;color:var(--mute);margin-top:6px}
 .nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:3px solid var(--ink)}
 .nums div{padding:18px 14px 6px 0}
@@ -124,23 +127,30 @@ dialog img{max-height:94vh;width:auto}
 </div></section>
 
 <section class="band proj" id="tensegrity"><div class="wrap">
-  <div class="head"><h2>变形张拉整体机器人动态建模</h2><span class="date">2025.09 – 2026.01</span><span class="meta">EPFL LIS 智能系统实验室 · Dario Floreano 教授</span></div>
+  <div class="head"><h2>变形张拉整体机器人动态建模</h2><span class="date">2025.09 – 2026.01</span><span class="meta">EPFL LIS 智能系统实验室 · Dario Floreano 教授 · 指导：Alexander Dittrich</span></div>
   <ul class="tags"><li>MuJoCo</li><li>超弹性模型</li><li>Prony 级数</li><li>McKibben 气动肌肉</li><li>动作捕捉验证</li></ul>
-  <div class="body">
+  <div class="intro wide">
+    <figure class="clip"><button data-src="img/ten_robot.jpg" aria-label="放大图片"><img src="img/ten_robot.jpg" alt="变形张拉整体机器人实物" loading="lazy"></button><figcaption>张拉整体机器人实物</figcaption></figure>
     <div>
-      <ul>
-        <li><strong>静态建模：</strong>为三种材料拟合超弹性模型，并用串并联组合规则得到复合肌腱的整体模型。</li>
-        <li><strong>动态建模：</strong>用 Prony 级数（弹性骨架并联三条弹簧-阻尼支路）描述黏弹性，通过自由落体实验和黑箱优化辨识参数，并用不同负载交叉验证。</li>
-        <li><strong>锁定机构：</strong>实验测得 6 bar 下 McKibben 收缩近似阶跃响应，因此建模为离散开关，在 MuJoCo 中通过回调实现。</li>
-        <li><strong>系统验证：</strong>与动作捕捉数据对比静态与动态误差。</li>
-      </ul>
-      <div class="kpi"><div><b>10.56 → 6.77 cm</b><span>锁定状态下稳态 RMSE（线性模型 → 完整模型）</span></div></div>
+      <p class="sum">变形张拉整体机器人由刚性杆和张紧的肌腱组成，能大幅改变形状。之前只有简化模型，这个项目在 MuJoCo 中为肌腱的<strong>非线性弹性、黏弹性和锁定机构</strong>建立更准确的模型，并用实测数据验证。</p>
+      <div class="kpi"><div><b>10.56 → 6.77 cm</b><span>锁定状态下稳态 RMSE（线性模型 → 完整模型）</span></div><div><b>3 条</b><span>Prony 黏弹性支路</span></div></div>
     </div>
-    <div class="figs">
-      <figure class="w"><button data-src="img/ten_robot.jpg" aria-label="放大图片"><img src="img/ten_robot.jpg" alt="变形张拉整体机器人实物" loading="lazy"></button><figcaption>机器人实物与形态变化</figcaption></figure>
-      <figure><button data-src="img/ten_table.jpg" aria-label="放大图片"><img src="img/ten_table.jpg" alt="不同模型的稳态 RMSE 对比表" loading="lazy"></button><figcaption>不同模型的稳态误差</figcaption></figure>
-      <figure><button data-src="img/ten_dyn.jpg" aria-label="放大图片"><img src="img/ten_dyn.jpg" alt="仿真与实验的动态轨迹对比" loading="lazy"></button><figcaption>动态验证：仿真与实测轨迹</figcaption></figure>
-    </div>
+  </div>
+  <div class="step">
+    <div><h3>静态建模</h3><p>在拉伸试验机上测量三种肌腱材料，分别拟合超弹性模型；再按串并联组合规则得到复合肌腱的整体力-伸长模型，与实测曲线吻合。</p></div>
+    <div class="figs"><figure><button data-src="img/ten_tester.jpg" aria-label="放大图片"><img src="img/ten_tester.jpg" alt="材料拉伸试验机" loading="lazy"></button><figcaption>拉伸试验</figcaption></figure><figure><button data-src="img/ten_comb.jpg" aria-label="放大图片"><img src="img/ten_comb.jpg" alt="复合肌腱的拟合与实测曲线" loading="lazy"></button><figcaption>复合肌腱：拟合与实测</figcaption></figure><figure class="w"><button data-src="img/ten_fit3.jpg" aria-label="放大图片"><img src="img/ten_fit3.jpg" alt="三种材料的拟合曲线" loading="lazy"></button><figcaption>三种材料的超弹性拟合</figcaption></figure></div>
+  </div>
+  <div class="step">
+    <div><h3>动态建模</h3><p>用 Prony 级数描述黏弹性：弹性骨架并联三条弹簧-阻尼支路。通过挂不同质量的自由落体实验激发动态响应，用黑箱优化辨识参数，并用另一组质量做验证。</p></div>
+    <div class="figs"><figure><button data-src="img/ten_prony1.jpg" aria-label="放大图片"><img src="img/ten_prony1.jpg" alt="材料 I 的辨识与验证" loading="lazy"></button><figcaption>材料 I：辨识与验证</figcaption></figure><figure><button data-src="img/ten_prony2.jpg" aria-label="放大图片"><img src="img/ten_prony2.jpg" alt="复合肌腱的辨识与验证" loading="lazy"></button><figcaption>复合肌腱：辨识与验证</figcaption></figure></div>
+  </div>
+  <div class="step">
+    <div><h3>锁定机构</h3><p>测量 McKibben 气动肌肉在不同气压下的收缩过程：6 bar 时收缩足够快，可近似为阶跃，因此把锁定建模为离散的开关，在 MuJoCo 中通过回调切换肌腱的弹性与不可伸长状态。</p></div>
+    <div class="figs"><figure><button data-src="img/ten_lock.jpg" aria-label="放大图片"><img src="img/ten_lock.jpg" alt="不同气压下的收缩响应" loading="lazy"></button><figcaption>3 / 4 / 6 bar 下的收缩响应</figcaption></figure></div>
+  </div>
+  <div class="step">
+    <div><h3>系统验证</h3><p>两种设置：全部肌腱不锁定；上下两个三角面的六根肌腱锁定，六根活塞全部伸出。不锁定时，结构对称使弹性模型精度影响不大；锁定后精确的弹性模型至关重要，完整模型把误差从 10.56 cm 降到 6.77 cm。</p></div>
+    <div class="figs"><figure><button data-src="img/ten_set1.jpg" aria-label="放大图片"><img src="img/ten_set1.jpg" alt="设置一：不锁定" loading="lazy"></button><figcaption>设置一：不锁定</figcaption></figure><figure><button data-src="img/ten_set2.jpg" aria-label="放大图片"><img src="img/ten_set2.jpg" alt="设置二：锁定" loading="lazy"></button><figcaption>设置二：锁定</figcaption></figure><figure class="w"><table class="err"><thead><tr><th>模型</th><th>无锁定</th><th>有锁定</th></tr></thead><tbody><tr><td>线性弹性</td><td>4.58</td><td>10.56</td></tr><tr><td>拟合的非线性弹性</td><td>4.38</td><td>10.67</td></tr><tr><td>线性 + 锁定</td><td>—</td><td>12.92</td></tr><tr><td>非线性 + 锁定</td><td>—</td><td>6.98</td></tr><tr><td>非线性 + 锁定 + Prony</td><td>—</td><td class=best>6.77</td></tr></tbody></table><figcaption>仿真与实测的稳态 RMSE（cm）</figcaption></figure><figure class="w"><button data-src="img/ten_sim.jpg" aria-label="放大图片"><img src="img/ten_sim.jpg" alt="MuJoCo 仿真与实拍对比" loading="lazy"></button><figcaption>MuJoCo 仿真与实测过程对比</figcaption></figure></div>
   </div>
 </div></section>
 
@@ -171,47 +181,52 @@ dialog img{max-height:94vh;width:auto}
 <section class="band proj" id="mpc"><div class="wrap">
   <div class="head"><h2>高速公路自动驾驶 MPC 控制器设计</h2><span class="date">2024.12 – 2025.01</span><span class="meta">EPFL · 与 Farah Elsoussi 合作 · 本人主要负责约束 MPC 与无静差 / Tube MPC 部分</span></div>
   <ul class="tags"><li>线性 MPC</li><li>不变集</li><li>扰动估计</li><li>Robust Tube MPC</li><li>CasADi NMPC</li></ul>
-  <div class="body">
+  <div class="intro wide">
+    <figure class="clip"><button data-src="img/mpc_car.jpg" aria-label="放大图片"><img src="img/mpc_car.jpg" alt="车辆自行车模型" loading="lazy"></button><figcaption>车辆自行车模型</figcaption></figure>
     <div>
-      <ul>
-        <li><strong>约束 MPC：</strong>线性化自行车模型并解耦纵向 / 横向子系统，用终端不变集保证递归可行。</li>
-        <li><strong>无静差跟踪：</strong>加入扰动估计器，消除模型失配带来的稳态误差。</li>
-        <li><strong>自适应巡航：</strong>Robust Tube MPC 在前车速度变化下保持车距 ≥ 6 m。</li>
-        <li><strong>NMPC：</strong>CasADi 实现 80→100 km/h 换道（5 s 内稳定）与带椭圆碰撞约束的超车。</li>
-      </ul>
-      <div class="kpi"><div><b>0.18 → 0.0014</b><span>加入扰动估计后的稳态速度误差</span></div></div>
+      <p class="sum">在高速公路场景下，为自动驾驶车辆设计一系列 MPC 控制器：从<strong>线性约束 MPC</strong> 出发，逐步加入扰动估计、鲁棒性保证，最后用 <strong>NMPC</strong> 完成换道和超车。</p>
+      <div class="kpi"><div><b>0.18 → 0.0014</b><span>加入扰动估计后的稳态误差</span></div><div><b>≥ 6 m</b><span>Tube MPC 保持的最小车距</span></div><div><b>≤ 5 s</b><span>80 → 100 km/h 换道稳定时间</span></div></div>
     </div>
-    <div class="figs">
-      <figure><button data-src="img/mpc_err0.jpg" aria-label="放大图片"><img src="img/mpc_err0.jpg" alt="加入扰动估计前的速度跟踪" loading="lazy"></button><figcaption>扰动估计前：存在静差</figcaption></figure>
-      <figure><button data-src="img/mpc_err1.jpg" aria-label="放大图片"><img src="img/mpc_err1.jpg" alt="加入扰动估计后的速度跟踪" loading="lazy"></button><figcaption>扰动估计后：静差基本消除</figcaption></figure>
-      <figure><button data-src="img/mpc_tube.jpg" aria-label="放大图片"><img src="img/mpc_tube.jpg" alt="Tube MPC 终端集" loading="lazy"></button><figcaption>Tube MPC 终端集</figcaption></figure>
-      <figure><button data-src="img/mpc_car.jpg" aria-label="放大图片"><img src="img/mpc_car.jpg" alt="自行车模型示意" loading="lazy"></button><figcaption>车辆自行车模型</figcaption></figure>
-      <figure class="w"><button data-src="img/mpc_overtake.jpg" aria-label="放大图片"><img src="img/mpc_overtake.jpg" alt="NMPC 超车结果曲线" loading="lazy"></button><figcaption>NMPC 超车：速度、横向位置与转向</figcaption></figure>
-    </div>
+  </div>
+  <div class="step">
+    <div><h3>约束 MPC 与不变集</h3><p>线性化自行车模型，把系统解耦为纵向（速度）和横向（车道位置、航向）两个子系统，分别设计带状态与输入约束的 MPC，并用终端不变集保证递归可行。</p></div>
+    <div class="figs"><figure><button data-src="img/mpc_inv.jpg" aria-label="放大图片"><img src="img/mpc_inv.jpg" alt="纵向子系统的不变集" loading="lazy"></button><figcaption>纵向子系统的不变集</figcaption></figure><figure><button data-src="img/mpc_setup.jpg" aria-label="放大图片"><img src="img/mpc_setup.jpg" alt="车道与车辆尺寸设定" loading="lazy"></button><figcaption>场景设定：车道宽 3 m，车长 4.3 m</figcaption></figure></div>
+  </div>
+  <div class="step">
+    <div><h3>无静差跟踪</h3><p>模型失配会带来稳态速度误差。加入扰动估计器，在线估计未建模的扰动并补偿，稳态误差从 0.18 降到 0.0014。</p></div>
+    <div class="figs"><figure><button data-src="img/mpc_err0.jpg" aria-label="放大图片"><img src="img/mpc_err0.jpg" alt="加入扰动估计前的速度跟踪" loading="lazy"></button><figcaption>扰动估计前：存在静差</figcaption></figure><figure><button data-src="img/mpc_err1.jpg" aria-label="放大图片"><img src="img/mpc_err1.jpg" alt="加入扰动估计后的速度跟踪" loading="lazy"></button><figcaption>扰动估计后：静差基本消除</figcaption></figure></div>
+  </div>
+  <div class="step">
+    <div><h3>Robust Tube MPC 自适应巡航</h3><p>前车速度变化视为有界扰动，用 Tube MPC 收紧约束，保证在任意扰动下与前车的距离始终不小于 6 m。</p></div>
+    <div class="figs"><figure class="w"><button data-src="img/mpc_acc.jpg" aria-label="放大图片"><img src="img/mpc_acc.jpg" alt="前车变速下的自适应巡航结果" loading="lazy"></button><figcaption>前车变速下的跟车结果</figcaption></figure><figure><button data-src="img/mpc_tube.jpg" aria-label="放大图片"><img src="img/mpc_tube.jpg" alt="Tube MPC 终端集" loading="lazy"></button><figcaption>Tube MPC 的终端集</figcaption></figure></div>
+  </div>
+  <div class="step">
+    <div><h3>NMPC 换道与超车</h3><p>用 CasADi 实现非线性 MPC：80 → 100 km/h 换道在 5 s 内稳定；超车时把与前车的避碰写成椭圆约束。</p></div>
+    <div class="figs"><figure><button data-src="img/mpc_lane.jpg" aria-label="放大图片"><img src="img/mpc_lane.jpg" alt="NMPC 换道结果" loading="lazy"></button><figcaption>换道</figcaption></figure><figure><button data-src="img/mpc_overtake.jpg" aria-label="放大图片"><img src="img/mpc_overtake.jpg" alt="NMPC 超车结果" loading="lazy"></button><figcaption>超车</figcaption></figure></div>
   </div>
 </div></section>
 
 <section class="band proj" id="cpg"><div class="wrap">
   <div class="head"><h2>基于深度强化学习的四足复杂地形运动</h2><span class="date">2024.10 – 2024.12</span><span class="meta">EPFL 腿式机器人 · 三人小组项目</span></div>
   <ul class="tags"><li>PPO / SAC</li><li>奖励设计</li><li>课程学习</li><li>域随机化</li><li>高度图感知</li><li>PyBullet</li></ul>
-  <div class="body">
+  <div class="intro wide">
+    <figure class="clip"><video src="media/cpg_stairs.mp4" poster="img/cpg_poster.jpg" controls muted playsinline loop preload="metadata"></video><figcaption>RL 策略爬随机尺寸的台阶（8 秒）</figcaption></figure>
     <div>
-      <ul>
-        <li><strong>任务：</strong>四足机器人在仿真中完成前向行走、爬台阶、穿越随机障碍块等任务。</li>
-        <li><strong>动作空间对比：</strong>比较力矩、关节 PD、笛卡尔 PD 和结构化动作空间对 RL 训练效果的影响。</li>
-        <li><strong>奖励设计：</strong>在速度跟踪之外加入步频奖励，抑制策略靠高频抖脚刷速度。</li>
-        <li><strong>泛化与鲁棒性：</strong>随机化初始位姿、关节位置和质量分布，地形的台阶数量、尺寸与高度也随机生成；加入雷达高度图观测，让策略能看到前方地形。</li>
-        <li><strong>自动课程学习：</strong>成功率达到阈值后自动提高地形难度。</li>
-        <li><strong>消融实验：</strong>比较 PPO 与 SAC、网络结构（不同规模 MLP、LSTM）、有无高度图和课程学习的贡献。</li>
-      </ul>
+      <p class="sum">让四足机器人在仿真中用强化学习完成前向行走、爬台阶、穿越随机障碍块等任务，重点研究<strong>动作空间、奖励、域随机化、课程学习和感知</strong>对训练效果的影响，并逐项做消融。</p>
+      
     </div>
-    <div class="figs">
-      <figure><video src="media/cpg_stairs.mp4" poster="img/cpg_poster.jpg" controls muted playsinline loop preload="metadata" style="width:100%;background:#000"></video><figcaption>RL 策略爬随机尺寸的台阶（8 秒）</figcaption></figure>
-      <figure><button data-src="img/lr_curr.jpg" aria-label="放大图片"><img src="img/lr_curr.jpg" alt="有无课程学习的回报对比" loading="lazy"></button><figcaption>有无课程学习的训练回报</figcaption></figure>
-      <figure><button data-src="img/lr_lidar.jpg" aria-label="放大图片"><img src="img/lr_lidar.jpg" alt="有无高度图观测的回报对比" loading="lazy"></button><figcaption>高度图观测的消融</figcaption></figure>
-      <figure><button data-src="img/lr_network.jpg" aria-label="放大图片"><img src="img/lr_network.jpg" alt="不同网络结构的回报对比" loading="lazy"></button><figcaption>网络结构的消融</figcaption></figure>
-      <figure><button data-src="img/lr_ctrl.jpg" aria-label="放大图片"><img src="img/lr_ctrl.jpg" alt="不同动作空间的训练回报曲线" loading="lazy"></button><figcaption>不同动作空间的训练回报</figcaption></figure>
-    </div>
+  </div>
+  <div class="step">
+    <div><h3>动作空间与奖励设计</h3><p>比较力矩、关节 PD、笛卡尔 PD 和结构化动作空间对 RL 训练的影响；在速度跟踪之外加入步频奖励，抑制策略靠高频抖脚刷速度。</p></div>
+    <div class="figs"><figure class="w"><button data-src="img/lr_ctrl.jpg" aria-label="放大图片"><img src="img/lr_ctrl.jpg" alt="不同动作空间的训练回报" loading="lazy"></button><figcaption>不同动作空间的训练回报</figcaption></figure></div>
+  </div>
+  <div class="step">
+    <div><h3>域随机化与课程学习</h3><p>随机化初始位姿、关节位置和质量分布，台阶数量、尺寸与高度也随机生成；成功率达到阈值后自动提高地形难度。</p></div>
+    <div class="figs"><figure><button data-src="img/lr_curr.jpg" aria-label="放大图片"><img src="img/lr_curr.jpg" alt="有无课程学习的回报对比" loading="lazy"></button><figcaption>有无课程学习</figcaption></figure></div>
+  </div>
+  <div class="step">
+    <div><h3>感知、算法与网络消融</h3><p>加入雷达高度图观测，让策略看到前方地形；比较 PPO 与 SAC，以及不同规模的 MLP 与 LSTM。</p></div>
+    <div class="figs"><figure><button data-src="img/lr_lidar.jpg" aria-label="放大图片"><img src="img/lr_lidar.jpg" alt="有无高度图观测的回报对比" loading="lazy"></button><figcaption>高度图观测</figcaption></figure><figure><button data-src="img/lr_algo.jpg" aria-label="放大图片"><img src="img/lr_algo.jpg" alt="PPO 与 SAC 对比" loading="lazy"></button><figcaption>PPO 与 SAC</figcaption></figure><figure class="w"><button data-src="img/lr_network.jpg" aria-label="放大图片"><img src="img/lr_network.jpg" alt="不同网络结构的回报对比" loading="lazy"></button><figcaption>网络结构</figcaption></figure></div>
   </div>
 </div></section>
 
