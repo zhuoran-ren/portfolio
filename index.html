@@ -31,6 +31,7 @@ h1{font:800 clamp(38px,6vw,64px)/1.05 Archivo,"Noto Sans SC",sans-serif;font-str
 .links a:hover{background:var(--ink);color:var(--bg)}
 .hero video{width:100%;aspect-ratio:16/9;background:#000}
 .schools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.schools figure{margin:0}.schools figure>div{background:#fff;border:1px solid light-dark(#ddd,#333);aspect-ratio:1;display:grid;place-items:center;padding:12%}.schools img{max-height:100%;object-fit:contain}.schools figcaption{margin-top:10px;font-size:14px;color:var(--mute)}.schools b{display:block;color:var(--ink);font-size:16px}
+.figs figure.tall{grid-row:span 2}.figs figure.tall video{width:100%;height:auto;background:#000}.err{width:100%;border-collapse:collapse;font-size:15px}.err th,.err td{padding:6px 8px;text-align:right;border-bottom:1px solid light-dark(#ddd,#333)}.err th:first-child,.err td:first-child{text-align:left}.err .best{color:var(--red);font-weight:700}
 .cap{font-size:13px;color:var(--mute);margin-top:6px}
 .nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:3px solid var(--ink)}
 .nums div{padding:18px 14px 6px 0}
@@ -151,12 +152,14 @@ dialog img{max-height:94vh;width:auto}
       <div class="kpi"><div><b>2.70 cm</b><span>最佳预测误差（LSTM，T=4）</span></div><div><b>0.69 s</b><span>实测延迟，与辨识的 0.71 s 吻合</span></div><div><b>1.06 Hz</b><span>辨识出的共振频率</span></div></div>
     </div>
     <div class="figs">
-      <figure class="w"><button data-src="img/soft_s7.jpg" aria-label="放大图片"><img src="img/soft_s7.jpg" alt="频域辨识拟合结果与两个通道的三阶传递函数" loading="lazy"></button><figcaption>频域拟合：两个通道均为三阶系统，延迟约 0.71–0.72 s</figcaption></figure>
-      <figure><button data-src="img/soft_s8.jpg" aria-label="放大图片"><img src="img/soft_s8.jpg" alt="阶跃响应实测延迟 0.69 秒" loading="lazy"></button><figcaption>实测延迟 0.69 s，验证辨识结果</figcaption></figure>
-      <figure><button data-src="img/soft_s11.jpg" aria-label="放大图片"><img src="img/soft_s11.jpg" alt="不同网络与序列长度的预测误差表" loading="lazy"></button><figcaption>不同网络与历史长度的预测误差（cm）</figcaption></figure>
-      <figure><button data-src="img/soft_s4.jpg" aria-label="放大图片"><img src="img/soft_s4.jpg" alt="三种激励设置的工作空间覆盖" loading="lazy"></button><figcaption>三种激励设置的工作空间覆盖</figcaption></figure>
+      <figure class="tall"><video src="media/soft_collect.mp4" poster="img/soft_collect_poster.jpg" controls muted playsinline loop preload="metadata"></video><figcaption>真机数据采集：多通道激励下软体臂的运动，动捕记录末端位置（12 秒）</figcaption></figure>
+      <figure><button data-src="img/soft_setup.jpg" aria-label="放大图片"><img src="img/soft_setup.jpg" alt="软体臂实物、肌腱布置与投影关系" loading="lazy"></button><figcaption>实物、三段肌腱布置与输入投影</figcaption></figure>
+      <figure><button data-src="img/soft_excite.jpg" aria-label="放大图片"><img src="img/soft_excite.jpg" alt="三种激励设置下的工作空间覆盖" loading="lazy"></button><figcaption>三种激励设置的工作空间覆盖</figcaption></figure>
+      <figure class="w"><button data-src="img/soft_fit.jpg" aria-label="放大图片"><img src="img/soft_fit.jpg" alt="频域辨识的幅频与相频拟合" loading="lazy"></button><figcaption>频域辨识：测量频响与拟合模型</figcaption></figure>
+      <figure><button data-src="img/soft_delay.jpg" aria-label="放大图片"><img src="img/soft_delay.jpg" alt="阶跃后前三秒的响应信号" loading="lazy"></button><figcaption>响应信号：延迟约 0.69 s</figcaption></figure>
       <figure><button data-src="img/soft_cv.jpg" aria-label="放大图片"><img src="img/soft_cv.jpg" alt="LSTM 交叉验证误差热力图" loading="lazy"></button><figcaption>LSTM 跨激励交叉验证误差（cm）</figcaption></figure>
-    </div>
+      <figure><table class="err"><thead><tr><th>历史长度 T</th><th>MLP</th><th>RNN</th><th>LSTM</th></tr></thead><tbody><tr><td>1</td><td>5.00</td><td>5.09</td><td>5.09</td></tr><tr><td>2</td><td>3.20</td><td>3.34</td><td>3.24</td></tr><tr><td>3</td><td>3.28</td><td>2.72</td><td>2.72</td></tr><tr><td>4</td><td>3.35</td><td>2.75</td><td class=best>2.70</td></tr></tbody></table><figcaption>前向模型预测误差（cm），T≥3 后不再明显下降</figcaption></figure>
+    </div></div>
   </div>
 </div></section>
 
