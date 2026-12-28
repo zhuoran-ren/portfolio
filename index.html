@@ -30,6 +30,7 @@ h1{font:800 clamp(38px,6vw,64px)/1.05 Archivo,"Noto Sans SC",sans-serif;font-str
 .links a{border:2px solid var(--ink);padding:9px 14px;text-decoration:none;font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
 .links a:hover{background:var(--ink);color:var(--bg)}
 .hero video{width:100%;aspect-ratio:16/9;background:#000}
+.schools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.schools figure{margin:0}.schools figure>div{background:#fff;border:1px solid light-dark(#ddd,#333);aspect-ratio:1;display:grid;place-items:center;padding:12%}.schools img{max-height:100%;object-fit:contain}.schools figcaption{margin-top:10px;font-size:14px;color:var(--mute)}.schools b{display:block;color:var(--ink);font-size:16px}
 .cap{font-size:13px;color:var(--mute);margin-top:6px}
 .nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:3px solid var(--ink)}
 .nums div{padding:18px 14px 6px 0}
@@ -83,8 +84,9 @@ dialog img{max-height:94vh;width:auto}
       <a href="https://www.linkedin.com/in/zhuoran-ren-965780336">LinkedIn</a>
     </div>
   </div>
-  <div>
-    <div style="background:var(--soft);padding:24px"><p style="margin:0;font-weight:600">书架项目的演示视频在论文匿名评审期间不公开，面试中可共享屏幕演示。</p></div>
+  <div class="schools">
+    <figure><div><img src="img/logo_epfl.png" alt="EPFL 校徽"></div><figcaption><b>洛桑联邦理工学院 EPFL</b>机器人学硕士 · 2024–2027</figcaption></figure>
+    <figure><div><img src="img/logo_bit.png" alt="北京理工大学校徽"></div><figcaption><b>北京理工大学</b>自动化学士 · 2020–2024</figcaption></figure>
   </div>
 </div></header>
 
@@ -107,8 +109,9 @@ dialog img{max-height:94vh;width:auto}
       <li><strong>Agentic 研发流程：</strong>以 Claude 为开发 agent，多 agent 并行做失败分析、调研与真机交接，并交叉复核。</li>
     </ul>
     <div>
-      
-      <p class="note">论文在匿名评审中，这里只放本人负责部分的文字说明，不提供论文、代码与视频。</p>
+      <video src="media/books_demo.mp4" poster="img/books_poster.jpg" controls muted playsinline loop preload="metadata" style="width:100%;aspect-ratio:16/9;background:#000"></video>
+      <p class="cap">数万个并行仿真环境中训练的策略，以及真机零样本部署的初步结果（25 秒）</p>
+      <p class="note">论文在匿名评审中，这里只放演示视频和本人负责部分的说明，不提供论文与代码。</p>
     </div>
   </div>
 </div></section>
