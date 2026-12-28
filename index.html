@@ -163,8 +163,8 @@ dialog img{max-height:94vh;width:auto}
     <div class="figs"><figure><button data-src="img/soft_fit.jpg" aria-label="放大图片"><img src="img/soft_fit.jpg" alt="频域辨识的幅频与相频拟合" loading="lazy"></button><figcaption>测量频响与拟合模型</figcaption></figure><figure><button data-src="img/soft_delay.jpg" aria-label="放大图片"><img src="img/soft_delay.jpg" alt="阶跃后前三秒的响应信号" loading="lazy"></button><figcaption>阶跃响应：实测延迟约 0.69 s</figcaption></figure></div>
   </div>
   <div class="step">
-    <div><h3>学习方法（黑箱）</h3><p>用过去 T 步的电机输入和末端位置预测下一步位置，比较 MLP、RNN、LSTM 与 T=1–4。T 增大时误差下降，有记忆的网络更好，T≥3 后趋于平稳，侧面说明系统接近三阶；跨激励交叉验证显示学习方法对激励选择不敏感。</p></div>
-    <div class="figs"><figure><table class="err"><thead><tr><th>历史长度 T</th><th>MLP</th><th>RNN</th><th>LSTM</th></tr></thead><tbody><tr><td>1</td><td>5.00</td><td>5.09</td><td>5.09</td></tr><tr><td>2</td><td>3.20</td><td>3.34</td><td>3.24</td></tr><tr><td>3</td><td>3.28</td><td>2.72</td><td>2.72</td></tr><tr><td>4</td><td>3.35</td><td>2.75</td><td class=best>2.70</td></tr></tbody></table><figcaption>前向模型预测误差（cm）</figcaption></figure><figure><button data-src="img/soft_cv.jpg" aria-label="放大图片"><img src="img/soft_cv.jpg" alt="LSTM 交叉验证误差热力图" loading="lazy"></button><figcaption>LSTM 跨激励交叉验证误差（cm）</figcaption></figure></div>
+    <div><h3>学习方法（黑箱）</h3><p>用过去 T 步的电机输入和末端位置预测下一步位置，比较 MLP、RNN、LSTM 与 T=1–4。T 增大时误差下降，有记忆的网络更好，T≥3 后趋于平稳，侧面说明系统接近三阶。</p></div>
+    <div class="figs"><figure><table class="err"><thead><tr><th>历史长度 T</th><th>MLP</th><th>RNN</th><th>LSTM</th></tr></thead><tbody><tr><td>1</td><td>5.00</td><td>5.09</td><td>5.09</td></tr><tr><td>2</td><td>3.20</td><td>3.34</td><td>3.24</td></tr><tr><td>3</td><td>3.28</td><td>2.72</td><td>2.72</td></tr><tr><td>4</td><td>3.35</td><td>2.75</td><td class=best>2.70</td></tr></tbody></table><figcaption>前向模型预测误差（cm）</figcaption></figure></div>
   </div>
 </div></section>
 
