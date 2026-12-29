@@ -86,6 +86,7 @@ dialog::backdrop{background:rgba(0,0,0,.82)}
 dialog img{max-height:94vh;width:auto}
 @media(max-width:820px){.hero .wrap,.body{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.rows div{grid-template-columns:minmax(0,1fr);gap:2px}}
 @media(max-width:480px){.figs{grid-template-columns:minmax(0,1fr)}}
+.figs figure.inv img{max-height:420px}
 </style>
 </head>
 <body>
@@ -187,12 +188,8 @@ dialog img{max-height:94vh;width:auto}
     </div>
   </div>
   <div class="step">
-    <div><h3>约束 MPC 与不变集</h3><p>线性化自行车模型，把系统解耦为纵向（速度）和横向（车道位置、航向）两个子系统，分别设计带状态与输入约束的 MPC，并用终端不变集保证递归可行。</p></div>
-    <div class="figs"><figure><button data-src="img/mpc_inv.jpg" aria-label="放大图片"><img src="img/mpc_inv.jpg" alt="纵向子系统的不变集" loading="lazy"></button><figcaption>纵向子系统的不变集</figcaption></figure><figure><button data-src="img/mpc_setup.jpg" aria-label="放大图片"><img src="img/mpc_setup.jpg" alt="车道与车辆尺寸设定" loading="lazy"></button><figcaption>场景设定：车道宽 3 m，车长 4.3 m</figcaption></figure></div>
-  </div>
-  <div class="step">
-    <div><h3>无静差跟踪</h3><p>模型失配会带来稳态速度误差。加入扰动估计器，在线估计未建模的扰动并补偿，稳态误差从 0.18 降到 0.0014。</p></div>
-    <div class="figs"><figure><button data-src="img/mpc_err0.jpg" aria-label="放大图片"><img src="img/mpc_err0.jpg" alt="加入扰动估计前的速度跟踪" loading="lazy"></button><figcaption>扰动估计前：存在静差</figcaption></figure><figure><button data-src="img/mpc_err1.jpg" aria-label="放大图片"><img src="img/mpc_err1.jpg" alt="加入扰动估计后的速度跟踪" loading="lazy"></button><figcaption>扰动估计后：静差基本消除</figcaption></figure></div>
+    <div><h3>约束 MPC 与无静差跟踪</h3><p>线性化自行车模型，把系统解耦为纵向（速度）和横向（车道位置、航向）两个子系统，分别设计带状态与输入约束的 MPC，并用终端不变集保证递归可行。模型失配会带来稳态速度误差，因此再加入扰动估计器在线估计并补偿未建模扰动，稳态误差从 0.18 降到 0.0014。</p></div>
+    <div class="figs"><figure><button data-src="img/mpc_err0.jpg" aria-label="放大图片"><img src="img/mpc_err0.jpg" alt="加入扰动估计前的速度跟踪" loading="lazy"></button><figcaption>扰动估计前：存在静差</figcaption></figure><figure class="tall inv"><button data-src="img/mpc_inv.jpg" aria-label="放大图片"><img src="img/mpc_inv.jpg" alt="纵向子系统的不变集" loading="lazy"></button><figcaption>纵向子系统的终端不变集</figcaption></figure><figure><button data-src="img/mpc_err1.jpg" aria-label="放大图片"><img src="img/mpc_err1.jpg" alt="加入扰动估计后的速度跟踪" loading="lazy"></button><figcaption>扰动估计后：静差基本消除</figcaption></figure></div>
   </div>
   <div class="step">
     <div><h3>Robust Tube MPC 自适应巡航</h3><p>前车速度变化视为有界扰动，用 Tube MPC 收紧约束，保证在任意扰动下与前车的距离始终不小于 6 m。</p></div>
