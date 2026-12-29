@@ -203,7 +203,7 @@ dialog img{max-height:94vh;width:auto}
 
 <section class="band proj" id="cpg"><div class="wrap">
   <div class="head"><h2>基于深度强化学习的四足复杂地形运动</h2><span class="date">2024.10 – 2024.12</span><span class="meta">EPFL 腿式机器人 · 三人小组项目</span></div>
-  <ul class="tags"><li>PPO / SAC</li><li>奖励设计</li><li>课程学习</li><li>域随机化</li><li>高度图感知</li><li>PyBullet</li></ul>
+  <ul class="tags"><li>PPO</li><li>奖励设计</li><li>课程学习</li><li>域随机化</li><li>高度图感知</li><li>PyBullet</li></ul>
   <div class="intro wide">
     <figure class="clip"><video src="media/cpg_stairs.mp4" poster="img/cpg_poster.jpg" controls muted playsinline loop preload="metadata"></video><figcaption>RL 策略爬随机尺寸的台阶（8 秒）</figcaption></figure>
     <div>
@@ -212,16 +212,12 @@ dialog img{max-height:94vh;width:auto}
     </div>
   </div>
   <div class="step">
-    <div><h3>动作空间与奖励设计</h3><p>比较力矩、关节 PD、笛卡尔 PD 和结构化动作空间对 RL 训练的影响；在速度跟踪之外加入步频奖励，抑制策略靠高频抖脚刷速度。</p></div>
-    <div class="figs"><figure class="w"><button data-src="img/lr_ctrl.jpg" aria-label="放大图片"><img src="img/lr_ctrl.jpg" alt="不同动作空间的训练回报" loading="lazy"></button><figcaption>不同动作空间的训练回报</figcaption></figure></div>
+    <div><h3>训练设计</h3><p>比较力矩、关节 PD、笛卡尔 PD 等动作空间，并加入步频奖励抑制高频抖脚；随机化初始位姿、质量分布和台阶尺寸，成功率达到阈值后自动提高地形难度。</p></div>
+    <div class="figs"><figure><button data-src="img/lr_ctrl.jpg" aria-label="放大图片"><img src="img/lr_ctrl.jpg" alt="不同动作空间的训练回报" loading="lazy"></button><figcaption>不同动作空间的训练回报</figcaption></figure><figure><button data-src="img/lr_curr.jpg" aria-label="放大图片"><img src="img/lr_curr.jpg" alt="有无课程学习的回报对比" loading="lazy"></button><figcaption>有无课程学习</figcaption></figure></div>
   </div>
   <div class="step">
-    <div><h3>域随机化与课程学习</h3><p>随机化初始位姿、关节位置和质量分布，台阶数量、尺寸与高度也随机生成；成功率达到阈值后自动提高地形难度。</p></div>
-    <div class="figs"><figure><button data-src="img/lr_curr.jpg" aria-label="放大图片"><img src="img/lr_curr.jpg" alt="有无课程学习的回报对比" loading="lazy"></button><figcaption>有无课程学习</figcaption></figure></div>
-  </div>
-  <div class="step">
-    <div><h3>感知、算法与网络消融</h3><p>加入雷达高度图观测，让策略看到前方地形；比较 PPO 与 SAC，以及不同规模的 MLP 与 LSTM。</p></div>
-    <div class="figs"><figure><button data-src="img/lr_lidar.jpg" aria-label="放大图片"><img src="img/lr_lidar.jpg" alt="有无高度图观测的回报对比" loading="lazy"></button><figcaption>高度图观测</figcaption></figure><figure><button data-src="img/lr_algo.jpg" aria-label="放大图片"><img src="img/lr_algo.jpg" alt="PPO 与 SAC 对比" loading="lazy"></button><figcaption>PPO 与 SAC</figcaption></figure><figure class="w"><button data-src="img/lr_network.jpg" aria-label="放大图片"><img src="img/lr_network.jpg" alt="不同网络结构的回报对比" loading="lazy"></button><figcaption>网络结构</figcaption></figure></div>
+    <div><h3>消融实验</h3><p>对高度图感知、网络结构等设计逐项做消融，量化各部分对训练效果的贡献。</p></div>
+    <div class="figs"><figure><button data-src="img/lr_lidar.jpg" aria-label="放大图片"><img src="img/lr_lidar.jpg" alt="有无高度图观测的回报对比" loading="lazy"></button><figcaption>高度图观测</figcaption></figure><figure><button data-src="img/lr_network.jpg" aria-label="放大图片"><img src="img/lr_network.jpg" alt="不同网络结构的回报对比" loading="lazy"></button><figcaption>网络结构</figcaption></figure></div>
   </div>
 </div></section>
 
