@@ -114,7 +114,7 @@ dialog img{max-height:94vh;width:auto}
   <ul class="tags"><li>MuJoCo Warp</li><li>PPO</li><li>非对称 Actor-Critic</li><li>课程学习</li><li>系统辨识</li><li>AIRBOT 真机</li></ul>
   <div class="body">
     <ul>
-      <li><strong>真机失败归因与 Real2Sim2Real 闭环：</strong>把真机日志回流分析，逐项定位夹爪、控制延迟、关节摩擦、扭矩上限等仿真与真机的差异，测量后写回仿真重训；闭环迭代两轮，真机部署成功率由 0.84–0.93 提升到 0.97。</li>
+      <li><strong>真机失败归因与 Real2Sim2Real 闭环：</strong>部署到真机后逐项定位仿真与真机的差异，如相机最近测距（仿真 D405 约 7 cm，真机 D435i 约 15 cm）、电机控制量与实际力矩的比例缩放、关节摩擦等，测量后写回仿真并调整域随机化重训；在校准后的仿真中，成功率由 0.84–0.93 提升到 0.97，真机平放任务的初步测试均成功，更大规模真机测试仍在进行。</li>
       <li><strong>真机部署：</strong>搭建 AIRBOT 真机工位，包括仿真策略到真机的桥接程序、安全保护层、相机与手眼标定；标定后末端误差由 10 mm 以上降到 2 mm。</li>
       <li><strong>经典方法与 RL 结合：</strong>先用 code-as-policy 脚本专家给出可行的操作轨迹作为训练起点，再用非对称 Actor-Critic PPO 学习接触密集的部分，结合 OmniReset / SGS 课程学习；单卡 4096 环境，多卡最多 13 万并行。</li>
       <li><strong>仿真环境与任务生成：</strong>基于 MuJoCo / MuJoCo Warp 构建 GPU 并行书架仿真，覆盖平放抓取、插书、叠放取书等任务；程序化生成场景与任务，并做可行性与稳定性筛选。</li>
@@ -129,7 +129,7 @@ dialog img{max-height:94vh;width:auto}
 <div class="nums" style="margin-top:28px" aria-label="关键数字">
   <div><b>13<em>万</em></b><span>最多并行仿真环境（24–32 张 RTX 4090）</span></div>
   <div><b>570<em>亿</em></b><span>累计 RL 训练步数</span></div>
-  <div><b>0.84<em>→</em>0.97</b><span>Real2Sim2Real 两轮后真机成功率</span></div>
+  <div><b>0.84<em>→</em>0.97</b><span>真机参数校准后，仿真评测成功率</span></div>
   <div><b>10<em>→</em>2 mm</b><span>标定后末端误差</span></div>
 </div>
 </div></section>
