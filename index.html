@@ -193,7 +193,7 @@ dialog img{max-height:94vh;width:auto}
   </div>
   <div class="step">
     <div><h3>Robust Tube MPC 自适应巡航</h3><p>前车速度变化视为有界扰动，用 Tube MPC 收紧约束，保证在任意扰动下与前车的距离始终不小于 6 m。</p></div>
-    <div class="figs"><figure class="w"><button data-src="img/mpc_acc.jpg" aria-label="放大图片"><img src="img/mpc_acc.jpg" alt="前车变速下的自适应巡航结果" loading="lazy"></button><figcaption>前车变速下的跟车结果</figcaption></figure><figure><button data-src="img/mpc_tube.jpg" aria-label="放大图片"><img src="img/mpc_tube.jpg" alt="Tube MPC 终端集" loading="lazy"></button><figcaption>Tube MPC 的终端集</figcaption></figure></div>
+    <div class="figs"><figure><button data-src="img/mpc_acc.jpg" aria-label="放大图片"><img src="img/mpc_acc.jpg" alt="前车变速下的自适应巡航结果" loading="lazy"></button><figcaption>本车速度与油门：先加速逼近，再减速收敛到前车速度</figcaption></figure><figure><button data-src="img/mpc_tube.jpg" aria-label="放大图片"><img src="img/mpc_tube.jpg" alt="Tube MPC 终端集" loading="lazy"></button><figcaption>Tube MPC 的终端集</figcaption></figure></div>
   </div>
   <div class="step">
     <div><h3>NMPC 换道与超车</h3><p>用 CasADi 实现非线性 MPC：80 → 100 km/h 换道在 5 s 内稳定；超车时把与前车的避碰写成椭圆约束。</p></div>
