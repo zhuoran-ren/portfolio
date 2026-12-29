@@ -13,7 +13,7 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:64px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Archivo,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip}
-img,video{max-width:100%;display:block}
+img,video{max-width:100%;display:block}img{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
 a{color:inherit}
 .band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
@@ -49,10 +49,10 @@ h1{font:800 clamp(38px,6vw,64px)/1.05 Archivo,"Noto Sans SC",sans-serif;font-str
 .top{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,3fr);gap:clamp(20px,3vw,40px);align-items:start}.kpi.col{flex-direction:column;margin:28px 0 0}
 @media(max-width:820px){.top{grid-template-columns:minmax(0,1fr)}.kpi.col{flex-direction:row;margin-top:8px}}
 .cap{font-size:13px;color:var(--mute);margin-top:6px}
-.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:3px solid var(--ink)}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:20px;border-top:3px solid var(--ink)}
 .nums div{padding:18px 14px 6px 0}
-.nums b{display:block;font:800 clamp(28px,4vw,46px)/1 Archivo,"Noto Sans SC",sans-serif;font-stretch:112%}
-.nums b em{font-style:normal;color:var(--red)}
+.nums b{display:block;font:800 clamp(22px,2.7vw,40px)/1.1 Archivo,"Noto Sans SC",sans-serif;font-stretch:112%}
+.nums b{white-space:nowrap}.nums b em{font-style:normal;color:var(--red)}
 .nums span{font-size:14px;color:var(--mute)}
 .proj{border-top:3px solid var(--ink)}
 .head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:baseline;margin-bottom:18px}
@@ -84,9 +84,10 @@ footer{border-top:8px solid var(--ink);font-size:14px;color:var(--mute)}
 dialog{border:0;padding:0;max-width:96vw;max-height:94vh;background:#fff}
 dialog::backdrop{background:rgba(0,0,0,.82)}
 dialog img{max-height:94vh;width:auto}
-@media(max-width:820px){.hero .wrap,.body{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.rows div{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(max-width:820px){.hero .wrap,.body{grid-template-columns:minmax(0,1fr)}.rows div{grid-template-columns:minmax(0,1fr);gap:2px}}
 @media(max-width:480px){.figs{grid-template-columns:minmax(0,1fr)}}
 .figs figure.inv img{max-height:420px}
+@media(max-width:700px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -120,7 +121,7 @@ dialog img{max-height:94vh;width:auto}
       <li><strong>Agentic 研发流程：</strong>以 Claude 为开发 agent，多 agent 并行做失败分析、调研与真机交接，结论交叉复核并留档。</li>
     </ul>
     <div>
-      <video src="media/books_demo.mp4" poster="img/books_poster.jpg" controls muted playsinline loop preload="metadata" style="width:100%;aspect-ratio:16/9;background:#000"></video>
+      <video controlslist="nodownload noplaybackrate" disablepictureinpicture src="media/books_demo.mp4" poster="img/books_poster.jpg" controls muted playsinline loop preload="metadata" style="width:100%;aspect-ratio:16/9;background:#000"></video>
       <p class="cap">数万个并行仿真环境中训练的策略，以及真机零样本部署的初步结果（25 秒）</p>
       <p class="note">论文在匿名评审中，这里只放演示视频和本人负责部分的说明，不提供论文与代码。</p>
     </div>
@@ -157,7 +158,7 @@ dialog img{max-height:94vh;width:auto}
   <div class="head"><h2>软体机械臂动态系统辨识：频域方法与学习方法对比</h2><span class="date">2025.02 – 2025.06</span><span class="meta">EPFL CREATE 实验室 · Josie Hughes 教授 · 指导：Qinghua Guan、Cheng Pan、Hao Ma</span></div>
   <ul class="tags"><li>MIMO 频域辨识</li><li>激励信号设计</li><li>传递函数拟合</li><li>MLP / RNN / LSTM</li><li>动作捕捉</li></ul>
   <div class="intro">
-    <figure class="clip"><video src="media/soft_collect.mp4" poster="img/soft_collect_poster.jpg" controls muted playsinline loop preload="metadata"></video><figcaption>真机数据采集（5 秒）</figcaption></figure>
+    <figure class="clip"><video controlslist="nodownload noplaybackrate" disablepictureinpicture src="media/soft_collect.mp4" poster="img/soft_collect_poster.jpg" controls muted playsinline loop preload="metadata"></video><figcaption>真机数据采集（5 秒）</figcaption></figure>
     <div>
       <p class="sum">软体臂柔顺、非线性、自由度高，很难用刚体模型描述。这个项目在同一条三段肌腱驱动的软体臂上，用<strong>频域方法（灰箱）</strong>和<strong>学习方法（黑箱）</strong>分别建立动力学模型，对比两种方法，并用两者互相印证系统的动态特性。</p>
       <div class="kpi"><div><b>三阶 · 0.7 s</b><span>两种方法一致得出的阶次与延迟</span></div><div><b>0.69 s</b><span>阶跃实验实测延迟</span></div><div><b>1.06 Hz</b><span>共振频率</span></div><div><b>2.70 cm</b><span>最佳预测误差（LSTM）</span></div></div>
@@ -205,7 +206,7 @@ dialog img{max-height:94vh;width:auto}
   <div class="head"><h2>基于深度强化学习的四足复杂地形运动</h2><span class="date">2024.10 – 2024.12</span><span class="meta">EPFL 腿式机器人 · 三人小组项目</span></div>
   <ul class="tags"><li>PPO</li><li>奖励设计</li><li>课程学习</li><li>域随机化</li><li>高度图感知</li><li>PyBullet</li></ul>
   <div class="intro wide">
-    <figure class="clip"><video src="media/cpg_stairs.mp4" poster="img/cpg_poster.jpg" controls muted playsinline loop preload="metadata"></video><figcaption>RL 策略爬随机尺寸的台阶（8 秒）</figcaption></figure>
+    <figure class="clip"><video controlslist="nodownload noplaybackrate" disablepictureinpicture src="media/cpg_stairs.mp4" poster="img/cpg_poster.jpg" controls muted playsinline loop preload="metadata"></video><figcaption>RL 策略爬随机尺寸的台阶（8 秒）</figcaption></figure>
     <div>
       <p class="sum">让四足机器人在仿真中用强化学习完成前向行走、爬台阶、穿越随机障碍块等任务，重点研究<strong>动作空间、奖励、域随机化、课程学习和感知</strong>对训练效果的影响，并逐项做消融。</p>
       
@@ -253,6 +254,7 @@ dialog img{max-height:94vh;width:auto}
   }));
   d.addEventListener('click', () => d.close());
 }
+{document.addEventListener('contextmenu',e=>{if(e.target.closest('img,video'))e.preventDefault()});document.addEventListener('dragstart',e=>{if(e.target.closest('img,video'))e.preventDefault()});}
 </script>
 </body>
 </html>
